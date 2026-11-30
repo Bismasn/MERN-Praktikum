@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { Transaction } from "./db/models/transaction.js";
+import { transactionRoutes } from "./routes/transactions.js";
 
 const app = express();
 app.use(cors());
@@ -40,5 +41,6 @@ app.get("/api/v1/termahal", async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+transactionRoutes(app);
 
 export { app };

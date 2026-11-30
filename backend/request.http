@@ -1,0 +1,51 @@
+### Variabel alamat server (dipakai di semua request di bawah) 
+@base = http://localhost:4001/api/v1 
+  
+### 1. Daftar kategori 
+GET {{base}}/meta 
+  
+### 2. Daftar 20 transaksi terbaru 
+GET {{base}}/transactions 
+  
+### 3. Cari nama customer dari Customer ID 
+GET {{base}}/customers/C0186 
+  
+### 4. Tambah transaksi baru (transaction_id dibuat otomatis oleh server) 
+POST {{base}}/transactions 
+Content-Type: application/json 
+  
+{ 
+  "customer_id": "C0186", 
+  "customer_name": "Customer 186", 
+  "amount": 250000, 
+  "category": "Food", 
+  "date": "2024-03-01" 
+} 
+  
+### 5. Tambah transaksi yang SALAH (untuk melihat pesan validasi) 
+POST {{base}}/transactions 
+Content-Type: application/json 
+  
+{ 
+  "customer_id": "186", 
+  "amount": -5, 
+  "category": "Mainan" 
+} 
+  
+### 6. Lihat satu transaksi  (GANTI <ID> dengan _id hasil request no. 4) 
+GET {{base}}/transactions/<ID> 
+
+### 7. Ubah transaksi  (GANTI <ID>) 
+PATCH {{base}}/transactions/<ID> 
+Content-Type: application/json 
+  
+{ 
+  "amount": 300000, 
+  "category": "Entertainment" 
+} 
+  
+### 8. Hapus transaksi  (GANTI <ID>) 
+DELETE {{base}}/transactions/<ID> 
+
+### Get Category Summary
+GET {{base}}/stats/categories
