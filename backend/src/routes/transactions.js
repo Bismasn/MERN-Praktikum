@@ -7,7 +7,7 @@ import {
   updateTransaction,
   deleteTransaction,
   getCustomerName,
-  getCategorySummary,
+  // getCategorySummary,
 } from "../services/transactions.js";
 
 const isValidId = (id) => mongoose.isValidObjectId(id);
@@ -37,6 +37,43 @@ export function transactionRoutes(app) {
   app.get("/api/v1/transactions", async (req, res) => {
     try {
       return res.json(await listTransactions(req.query));
+    } catch (err) {
+      return handleError(res, err, "mengambil data transaksi");
+    }
+  });
+
+  app.get("/api/v1/transactions", async (req, res) => {
+    try {
+      // TAMBAH customerId di sini
+      const {
+        q,
+        category,
+        dateFrom,
+        dateTo,
+        amountMin,
+        amountMax,
+        sortBy,
+        sortOrder,
+        page,
+        pageSize,
+        customerId, // <-- BARU
+      } = req.query;
+
+      return res.json(
+        await listTransactions({
+          q,
+          category,
+          dateFrom,
+          dateTo,
+          amountMin,
+          amountMax,
+          sortBy,
+          sortOrder,
+          page,
+          pageSize,
+          customerId, // <-- BARU
+        }),
+      );
     } catch (err) {
       return handleError(res, err, "mengambil data transaksi");
     }
@@ -96,12 +133,12 @@ export function transactionRoutes(app) {
     }
   });
   // GET /api/v1/stats/categories
-  app.get("/api/v1/stats/categories", async (req, res) => {
-    try {
-      const result = await getCategorySummary();
-      return res.status(200).json({ success: true, data: result });
-    } catch (err) {
-      return res.status(500).json({ success: false, error: err.message });
-    }
-  });
+  // app.get("/api/v1/stats/categories", async (req, res) => {
+  //   try {
+  //     const result = await getCategorySummary();
+  //     return res.status(200).json({ success: true, data: result });
+  //   } catch (err) {
+  //     return res.status(500).json({ success: false, error: err.message });
+  //   }
+  // });
 }
