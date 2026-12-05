@@ -47,7 +47,7 @@ function buildSearchFilter(q) {
 }
 
 export function buildFilter({
-  search,
+  q,
   category,
   dateFrom,
   dateTo,
@@ -56,11 +56,11 @@ export function buildFilter({
   customerId,
 } = {}) {
   const filter = {};
-  if (search) {
-    filter.$or = [
-      { transaction_id: { $regex: `^${search}`, $options: "i" } },
-      { customer_name: { $regex: search, $options: "i" } },
-    ];
+  if (q) {
+    const searchFilter = buildSearchFilter(q);
+    if (searchFilter) {
+      Object.assign(filter, searchFilter);
+    }
   }
   if (category) filter.category = category;
   if (dateFrom || dateTo) {
@@ -68,6 +68,13 @@ export function buildFilter({
     // Tanggal berformat YYYY-MM-DD, jadi perbandingan teks = perbandingan tanggal
     if (dateFrom) filter.date.$gte = dateFrom;
     if (dateTo) filter.date.$lte = dateTo;
+  }
+  // Sekalian aktifkan filter amountMin & amountMax jika diisi
+  if (amountMin !== undefined && amountMin !== "") {
+    filter.amount = { ...filter.amount, $gte: Number(amountMin) };
+  }
+  if (amountMax !== undefined && amountMax !== "") {
+    filter.amount = { ...filter.amount, $lte: Number(amountMax) };
   }
   if (customerId && customerId.trim()) {
     filter.customer_id = customerId.trim().toUpperCase();

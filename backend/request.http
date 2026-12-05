@@ -49,3 +49,26 @@ DELETE {{base}}/transactions/<ID>
 
 ### Get Category Summary
 GET {{base}}/stats/categories
+
+### 1. Halaman 1, 10 data per halaman 
+GET {{base}}/transactions?page=1&pageSize=10 
+  
+### 2. Halaman terakhir (perhatikan tookMs tetap kecil) 
+GET {{base}}/transactions?page=100000&pageSize=10 
+  
+### 3. Urutkan amount dari yang terbesar 
+GET {{base}}/transactions?sortBy=amount&sortOrder=desc&pageSize=5 
+  
+### 4. Search: Transaction ID diawali T12345 
+GET {{base}}/transactions?q=t12345 
+  
+### 5. Search: angka saja (nomor transaksi / customer) 
+GET {{base}}/transactions?q=186&pageSize=5 
+  
+### 6. Filter kategori Food + bulan Januari 2023 
+GET {{base}}/transactions?category=Food&dateFrom=2023-01-01&dateTo=2023-01-31&pageSize=5 
+  
+### 7. Filter amount 1 juta - 2 juta, kategori Electronics, urut tanggal lama -> baru 
+GET 
+{{base}}/transactions?category=Electronics&amountMin=1000000&amountMax=2000000&sortBy=date&sortOrde
+r=asc&pageSize=5

@@ -32,16 +32,6 @@ export function transactionRoutes(app) {
     res.json({ categories: CATEGORIES });
   });
 
-  // GET /api/v1/transactions?q=&category=&dateFrom=&dateTo=&amountMin=&amountMax=
-  //                          &sortBy=&sortOrder=&page=&pageSize=
-  app.get("/api/v1/transactions", async (req, res) => {
-    try {
-      return res.json(await listTransactions(req.query));
-    } catch (err) {
-      return handleError(res, err, "mengambil data transaksi");
-    }
-  });
-
   app.get("/api/v1/transactions", async (req, res) => {
     try {
       // TAMBAH customerId di sini

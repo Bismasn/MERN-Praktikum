@@ -2,11 +2,13 @@ import { useCallback, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getMeta } from "./api/transactions.js";
 import { TransactionForm } from "./components/TransactionForm.jsx";
+import { TransactionTable } from "./components/TransactionTable.jsx";
 
-// VERSI PERTEMUAN 6: baru ada form. Tabel ditambahkan di Pertemuan 7.
 export function App() {
+  const [editing, setEditing] = useState(null);
   const [toast, setToast] = useState(null);
   const toastTimer = useRef(null);
+  const formRef = useRef(null);
 
   const metaQuery = useQuery({ queryKey: ["meta"], queryFn: getMeta });
   const categories = metaQuery.data?.categories ?? [];
@@ -17,6 +19,12 @@ export function App() {
     toastTimer.current = setTimeout(() => setToast(null), 3500);
   }, []);
 
+  // Klik Edit di tabel: isi form di atas, lalu gulir ke form
+  const handleEdit = useCallback((row) => {
+    setEditing(row);
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
   return (
     <div className="app">
       <header className="app-header">
@@ -24,20 +32,21 @@ export function App() {
         <p className="muted">Kelola dan cari data transaksi</p>
       </header>
 
-      <TransactionForm
+      <div ref={formRef}>
+        <TransactionForm
+          categories={categories}
+          editing={editing}
+          onDone={() => setEditing(null)}
+          onNotify={notify}
+        />
+      </div>
+
+      <TransactionTable
         categories={categories}
-        editing={null}
-        onDone={() => {}}
+        editingId={editing?._id}
+        onEdit={handleEdit}
         onNotify={notify}
       />
-
-      <section className="card">
-        <p className="muted">
-          Tabel data akan dibuat di Pertemuan 7. Untuk sementara, cek data baru
-          lewat MongoDB Compass atau buka
-          http://localhost:4001/api/v1/transactions di browser.
-        </p>
-      </section>
 
       {toast && (
         <div className={`toast ${toast.type}`} role="status">
